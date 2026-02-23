@@ -1,0 +1,28 @@
+import streamlit as st
+
+# Configuración de la página
+st.set_page_config(page_title="Remesas COL-VEN", page_icon="💸")
+
+# Diseño de la interfaz
+st.title("Calculadora de Remesas 🇨🇴 ➡️ 🇻🇪")
+st.write("Consulta cuánto recibes en Venezuela en tiempo real.")
+
+# --- SECCIÓN DE TASA (Puedes cambiarla aquí) ---
+tasa_del_dia = 7.21
+
+# Mostrar la tasa destacada
+st.metric(label="Tasa del día", value=f"{tasa_del_dia} COP/BS")
+
+# --- ENTRADA DE DATOS ---
+pesos = st.number_input("Ingresa la cantidad en Pesos Colombianos:", min_value=0.0, value=100000.0, step=1000.0)
+
+# --- CÁLCULO ---
+resultado = pesos / tasa_del_dia
+
+# --- MOSTRAR RESULTADO ---
+st.subheader("Monto a recibir:")
+st.header(f"{resultado:,.2f} BS")
+
+st.divider()
+st.info("Para realizar tu envío, contáctanos por WhatsApp.")
+st.button("Contactar Soporte")
